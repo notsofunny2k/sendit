@@ -12,7 +12,7 @@ void main() {
         channels: [
           RsStoredChannel(
             host: 'fe80::1%3',
-            port: 53317,
+            port: 53420,
             protocol: rust_model.ProtocolType.https,
             outbound: RsOutbound.reachable,
             inboundAtMillis: BigInt.from(1700000000000),
@@ -25,7 +25,7 @@ void main() {
           ),
           const RsStoredChannel(
             host: '10.0.0.2',
-            port: 53317,
+            port: 53420,
             protocol: rust_model.ProtocolType.https,
             outbound: RsOutbound.failed,
           ),
@@ -33,20 +33,20 @@ void main() {
       ).toDevice();
 
       expect(device.ip, 'fe80::1%3');
-      expect(device.port, 53317);
+      expect(device.port, 53420);
       expect(device.https, true);
       expect(device.fingerprint, 'FINGERPRINT');
       expect(device.alias, 'Nice Banana');
       expect(device.channels, [
         HttpChannel(
           host: 'fe80::1%3',
-          port: 53317,
+          port: 53420,
           https: true,
           outbound: ChannelOutbound.reachable,
           inbound: DateTime.fromMillisecondsSinceEpoch(1700000000000),
         ),
         const HttpChannel(host: '192.168.1.2', port: 53318, https: false, outbound: ChannelOutbound.untested, inbound: null),
-        const HttpChannel(host: '10.0.0.2', port: 53317, https: true, outbound: ChannelOutbound.failed, inbound: null),
+        const HttpChannel(host: '10.0.0.2', port: 53420, https: true, outbound: ChannelOutbound.failed, inbound: null),
       ]);
     });
   });
@@ -71,8 +71,8 @@ void main() {
   });
 
   group('RsDeviceLog.toDeviceLog', () {
-    const rsChannel = RsDeviceChannel(host: '192.168.1.2', port: 53317, protocol: rust_model.ProtocolType.https);
-    const channel = HttpChannel(host: '192.168.1.2', port: 53317, https: true);
+    const rsChannel = RsDeviceChannel(host: '192.168.1.2', port: 53420, protocol: rust_model.ProtocolType.https);
+    const channel = HttpChannel(host: '192.168.1.2', port: 53420, https: true);
 
     DeviceLog map(RsDeviceLogEvent event) {
       return RsDeviceLog(timestampMillis: BigInt.from(1700000000000), event: event).toDeviceLog();
@@ -116,7 +116,7 @@ void main() {
     test('Should map only the address', () {
       final channel = HttpChannel(
         host: '192.168.1.2',
-        port: 53317,
+        port: 53420,
         https: false,
         outbound: ChannelOutbound.failed,
         inbound: DateTime.fromMillisecondsSinceEpoch(1700000000000),
@@ -124,7 +124,7 @@ void main() {
 
       expect(
         channel.toRsDeviceChannel(),
-        const RsDeviceChannel(host: '192.168.1.2', port: 53317, protocol: rust_model.ProtocolType.http),
+        const RsDeviceChannel(host: '192.168.1.2', port: 53420, protocol: rust_model.ProtocolType.http),
       );
     });
   });
@@ -142,7 +142,7 @@ void main() {
           deviceType: rust_model.DeviceType.mobile,
           fingerprint: 'FINGERPRINT',
           host: '192.168.1.77',
-          port: 53317,
+          port: 53420,
           protocol: rust_model.ProtocolType.https,
           download: true,
         ),
@@ -164,7 +164,7 @@ RsStoredDevice _storedDevice({List<RsStoredChannel>? channels}) {
         const [
           RsStoredChannel(
             host: '192.168.1.2',
-            port: 53317,
+            port: 53420,
             protocol: rust_model.ProtocolType.https,
             outbound: RsOutbound.reachable,
           ),

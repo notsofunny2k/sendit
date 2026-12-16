@@ -8,7 +8,7 @@ use crate::sanitize;
 use crate::storage::PairedChannel;
 use crate::ui::Category;
 use crossterm::event::KeyEvent;
-use localsend::discovery::StatefulDevice;
+use sendit_core::discovery::StatefulDevice;
 
 impl App {
     pub(super) fn open_device_list(&mut self) {
@@ -180,16 +180,16 @@ fn channel_hosts(stored: &StatefulDevice) -> Vec<DeviceHost> {
 #[cfg(test)]
 mod tests {
     use super::channel_hosts;
-    use localsend::discovery::{
+    use sendit_core::discovery::{
         ChannelState, DeviceChannel, DiscoveredDevice, HttpChannel, Outbound, StatefulDevice,
     };
-    use localsend::model::discovery::ProtocolType;
+    use sendit_core::model::discovery::ProtocolType;
     use std::time::SystemTime;
 
     fn channel(host: &str) -> DeviceChannel {
         DeviceChannel::Http(HttpChannel {
             host: host.to_string(),
-            port: 53317,
+            port: 53420,
             protocol: ProtocolType::Https,
         })
     }

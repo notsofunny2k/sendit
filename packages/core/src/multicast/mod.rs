@@ -36,7 +36,7 @@ pub const DEFAULT_MULTICAST_GROUP_V6: Ipv6Addr =
     Ipv6Addr::new(0xff12, 0, 0, 0, 0, 0, 0xfd3a, 0xe420);
 
 /// The default multicast port, identical to the default HTTP server port.
-pub const DEFAULT_PORT: u16 = 53317;
+pub const DEFAULT_PORT: u16 = 53420;
 
 /// Delays before each message of an announcement burst.
 ///
@@ -405,7 +405,7 @@ mod tests {
             device_model: None,
             device_type: Some(DeviceType::Desktop),
             fingerprint: "my-fingerprint".to_string(),
-            port: 53317,
+            port: 53420,
             protocol: ProtocolType::Https,
             download: false,
         };

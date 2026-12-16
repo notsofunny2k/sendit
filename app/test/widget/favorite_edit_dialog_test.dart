@@ -21,7 +21,7 @@ class _Settings extends Fake implements SettingsState {
   bool get https => false;
 
   @override
-  int get port => 53317;
+  int get port => 53420;
 }
 
 class _TestSettingsService extends SettingsService {
@@ -72,7 +72,7 @@ Device _device(String fingerprint) {
     signalingId: null,
     ip: '192.168.1.2',
     version: '2.1',
-    port: 53317,
+    port: 53420,
     alias: 'Nearby device',
     https: false,
     fingerprint: fingerprint,
@@ -87,7 +87,7 @@ const _favorite = FavoriteDevice(
   id: 'device-id',
   fingerprint: 'fingerprint',
   ip: '192.168.1.2',
-  port: 53317,
+  port: 53420,
   alias: 'Nearby device',
 );
 

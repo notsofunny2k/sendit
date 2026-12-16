@@ -9,10 +9,10 @@ use crate::sanitize;
 use crate::slots::slot_label;
 use crate::storage::{PairedChannel, PairedDevices};
 use crate::ui::{Category, Ui};
-use localsend::discovery::{
+use sendit_core::discovery::{
     DeviceChannel, DiscoveredDevice, DiscoveryEvent, DiscoveryHandle, HttpChannel,
 };
-use localsend::http::dto_v2::RegisterDtoV2;
+use sendit_core::http::dto_v2::RegisterDtoV2;
 use std::collections::HashSet;
 use std::sync::Arc;
 
@@ -207,8 +207,8 @@ pub(super) fn device_confirmed(
 #[cfg(test)]
 mod tests {
     use super::{MAX_REASON_CHARS, UnreachableNotices};
-    use localsend::discovery::{DeviceChannel, DiscoveredDevice, HttpChannel};
-    use localsend::model::discovery::ProtocolType;
+    use sendit_core::discovery::{DeviceChannel, DiscoveredDevice, HttpChannel};
+    use sendit_core::model::discovery::ProtocolType;
 
     /// The device as an `Unreachable` event carries it.
     fn device(alias: &str, fingerprint: &str, host: &str) -> DiscoveredDevice {
@@ -220,7 +220,7 @@ mod tests {
             fingerprint: fingerprint.to_string(),
             channel: DeviceChannel::Http(HttpChannel {
                 host: host.to_string(),
-                port: 53317,
+                port: 53420,
                 protocol: ProtocolType::Https,
             }),
             download: false,

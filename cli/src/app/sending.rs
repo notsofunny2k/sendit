@@ -10,8 +10,8 @@ use crate::ui::{Category, Ui};
 use crate::util::SpeedMeter;
 use bytes::Bytes;
 use crossterm::event::KeyEvent;
-use localsend::discovery::StatefulDevice;
-use localsend::model::transfer::{FileDto, FileMetadata};
+use sendit_core::discovery::StatefulDevice;
+use sendit_core::model::transfer::{FileDto, FileMetadata};
 use std::collections::HashMap;
 use std::io::{IsTerminal, Read};
 use std::path::{Component, Path, PathBuf};
@@ -44,7 +44,7 @@ pub(super) enum Payload {
 
 /// Returns the `--text` argument, or stdin when it is `-`. A single trailing
 /// line break is dropped from stdin, like shell command substitution does, so
-/// that `echo hi | localsend-cli send --text -` sends "hi".
+/// that `echo hi | sendit send --text -` sends "hi".
 pub(super) fn read_text(arg: &str) -> anyhow::Result<Bytes> {
     let text = match arg {
         "-" => {
@@ -464,7 +464,7 @@ mod tests {
                 .unwrap()
                 .as_nanos();
             let path = std::env::temp_dir().join(format!(
-                "localsend-cli-{name}-{}-{nonce}",
+                "sendit-{name}-{}-{nonce}",
                 std::process::id()
             ));
             fs::create_dir_all(&path).unwrap();

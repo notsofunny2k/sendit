@@ -202,13 +202,13 @@ Device _createDevice({required String fingerprint}) {
     signalingId: null,
     ip: '192.168.1.2',
     version: '2.1',
-    port: 53317,
+    port: 53420,
     https: true,
     fingerprint: fingerprint,
     alias: 'Nice Banana',
     deviceModel: 'Pixel',
     deviceType: DeviceType.mobile,
     download: false,
-    channels: [HttpChannel(host: '192.168.1.2', port: 53317, https: true)],
+    channels: [HttpChannel(host: '192.168.1.2', port: 53420, https: true)],
   );
 }

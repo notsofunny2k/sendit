@@ -5,14 +5,14 @@ use crate::ui::Category;
 use crate::util;
 use bytes::Bytes;
 use futures_util::StreamExt;
-use localsend::discovery::StatefulDevice;
-use localsend::http::client::ClientError;
-use localsend::http::client::v2::LsHttpClientV2;
-use localsend::http::dto_v2::PrepareUploadRequestDtoV2;
-use localsend::model::discovery::ProtocolType;
-use localsend::model::transfer::{FileContent, FileDto};
-use localsend::reqwest;
-use localsend::util::error::ErrorChain;
+use sendit_core::discovery::StatefulDevice;
+use sendit_core::http::client::ClientError;
+use sendit_core::http::client::v2::LsHttpClientV2;
+use sendit_core::http::dto_v2::PrepareUploadRequestDtoV2;
+use sendit_core::model::discovery::ProtocolType;
+use sendit_core::model::transfer::{FileContent, FileDto};
+use sendit_core::reqwest;
+use sendit_core::util::error::ErrorChain;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -363,12 +363,12 @@ fn upload_body(content: FileContent, progress: impl Fn(u64) + Send + 'static) ->
 #[cfg(test)]
 mod tests {
     use super::channel_outcome;
-    use localsend::http::client::ClientError;
-    use localsend::http::client::v2::LsHttpClientV2;
-    use localsend::http::dto_v2::{
+    use sendit_core::http::client::ClientError;
+    use sendit_core::http::client::v2::LsHttpClientV2;
+    use sendit_core::http::dto_v2::{
         PrepareUploadRequestDtoV2, PrepareUploadResultV2, RegisterDtoV2,
     };
-    use localsend::model::discovery::ProtocolType;
+    use sendit_core::model::discovery::ProtocolType;
     use std::collections::HashMap;
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
     use tokio::net::TcpListener;
@@ -417,7 +417,7 @@ mod tests {
                 device_model: None,
                 device_type: None,
                 fingerprint: "tomato".to_string(),
-                port: 53317,
+                port: 53420,
                 protocol: ProtocolType::Http,
                 download: false,
             },

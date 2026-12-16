@@ -1,11 +1,11 @@
 use crate::frb_generated::StreamSink;
-use localsend::discovery::{
+use sendit_core::discovery::{
     ChannelState, DeviceChannel, DeviceIdentity, DeviceLog, DeviceLogEvent, DiscoveredDevice,
     DiscoveryConfig, DiscoveryEvent, DiscoveryHandle, HttpChannel, Outbound, StatefulDevice,
 };
-use localsend::model::discovery::{DeviceType, ProtocolType};
-use localsend::multicast::{DEFAULT_MULTICAST_GROUP_V6, MulticastDevice};
-use localsend::util::interface::InterfaceFilter;
+use sendit_core::model::discovery::{DeviceType, ProtocolType};
+use sendit_core::multicast::{DEFAULT_MULTICAST_GROUP_V6, MulticastDevice};
+use sendit_core::util::interface::InterfaceFilter;
 use std::sync::Arc;
 use std::time::{Duration, SystemTime};
 use tokio::sync::{Mutex, mpsc, oneshot};
@@ -261,7 +261,7 @@ pub async fn start_discovery(
     let (event_tx, event_rx) = mpsc::channel::<DiscoveryEvent>(16);
     let (stop_tx, stop_rx) = oneshot::channel::<()>();
 
-    let handle = localsend::discovery::start(
+    let handle = sendit_core::discovery::start(
         DiscoveryConfig {
             group,
             // Hardcoded for now; becomes a parameter once the app exposes it.

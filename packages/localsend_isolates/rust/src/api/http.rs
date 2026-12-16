@@ -2,16 +2,16 @@ use crate::api::cancel::RsCancellationToken;
 use crate::api::stream;
 use crate::frb_generated::StreamSink;
 use flutter_rust_bridge::frb;
-pub use localsend::http::client::{ClientError, LsHttpClientVersion};
-pub use localsend::http::dto::{
+pub use sendit_core::http::client::{ClientError, LsHttpClientVersion};
+pub use sendit_core::http::dto::{
     PrepareUploadRequestDto, PrepareUploadResponseDto, PrepareUploadResult,
     RegisterDto, RegisterResponseDto,
 };
-use localsend::model::discovery::ProtocolType;
-use localsend::util::error::ErrorChain;
+use sendit_core::model::discovery::ProtocolType;
+use sendit_core::util::error::ErrorChain;
 
 pub struct RsHttpClient {
-    inner: localsend::http::client::LsHttpClient,
+    inner: sendit_core::http::client::LsHttpClient,
 }
 
 /// Creates an HTTP client.
@@ -28,7 +28,7 @@ pub fn create_client(
     expected_fingerprint: Option<String>,
     timeout_ms: Option<u32>,
 ) -> Result<RsHttpClient, RsHttpClientError> {
-    let inner = localsend::http::client::LsHttpClient::new(
+    let inner = sendit_core::http::client::LsHttpClient::new(
         &private_key,
         &cert,
         version,
@@ -178,16 +178,16 @@ fn resolve_file_content(
     binary: Option<stream::Dart2RustStreamReceiver>,
     path: Option<String>,
     file_descriptor: Option<i32>,
-) -> Result<localsend::model::transfer::FileContent, RsHttpClientError> {
+) -> Result<sendit_core::model::transfer::FileContent, RsHttpClientError> {
     match (binary, path, file_descriptor) {
-        (Some(binary), None, None) => Ok(localsend::model::transfer::FileContent::Stream(
+        (Some(binary), None, None) => Ok(sendit_core::model::transfer::FileContent::Stream(
             binary.receiver,
         )),
-        (None, Some(path), None) => Ok(localsend::model::transfer::FileContent::Path(path.into())),
+        (None, Some(path), None) => Ok(sendit_core::model::transfer::FileContent::Path(path.into())),
         (None, None, Some(file_descriptor)) => {
             #[cfg(target_os = "android")]
             {
-                Ok(localsend::model::transfer::FileContent::Fd(file_descriptor))
+                Ok(sendit_core::model::transfer::FileContent::Fd(file_descriptor))
             }
             #[cfg(not(target_os = "android"))]
             {
@@ -286,7 +286,7 @@ mod tests {
 
     #[tokio::test]
     async fn error_does_not_expose_the_pin() {
-        let cert = localsend::crypto::cert::generate_self_signed().unwrap();
+        let cert = sendit_core::crypto::cert::generate_self_signed().unwrap();
         let client = create_client(
             cert.private_key_pem,
             cert.certificate_pem,
@@ -308,7 +308,7 @@ mod tests {
                 device_model: None,
                 device_type: None,
                 token: cert.fingerprint,
-                port: 53317,
+                port: 53420,
                 protocol: ProtocolType::Https,
                 has_web_interface: false,
             },

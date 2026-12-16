@@ -52,7 +52,7 @@ const _sender = Device(
   signalingId: null,
   ip: '192.168.1.2',
   version: '2.2',
-  port: 53317,
+  port: 53420,
   https: true,
   fingerprint: 'sender',
   alias: 'CLI Test',

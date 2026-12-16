@@ -1,5 +1,5 @@
 use crate::util::proxy::TrustedProxies;
-use localsend::webrtc::signaling::{ClientInfoWithoutId, WsServerMessage};
+use sendit_core::webrtc::signaling::{ClientInfoWithoutId, WsServerMessage};
 use std::collections::HashMap;
 use std::sync::Arc;
 use tokio::sync::{mpsc, Mutex};

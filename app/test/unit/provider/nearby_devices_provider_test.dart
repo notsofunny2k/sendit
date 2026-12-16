@@ -56,7 +56,7 @@ void main() {
 
     expect(ref.read(nearbyDevicesProvider).devices, isEmpty);
     expect(ref.read(nearbyDevicesProvider).allDevices, isEmpty);
-    expect(ref.read(discoveryLoggerProvider).map((e) => e.log), ['[UNREACHABLE] Shy Apple (192.168.1.2:53317): connection refused']);
+    expect(ref.read(discoveryLoggerProvider).map((e) => e.log), ['[UNREACHABLE] Shy Apple (192.168.1.2:53420): connection refused']);
   });
 
   test('Should keep a confirmed device when it is reported unreachable afterwards', () async {
@@ -84,13 +84,13 @@ Device _createDevice({
     signalingId: null,
     ip: '192.168.1.2',
     version: '2.1',
-    port: 53317,
+    port: 53420,
     https: true,
     fingerprint: fingerprint,
     alias: alias,
     deviceModel: 'Pixel',
     deviceType: DeviceType.mobile,
     download: false,
-    channels: [HttpChannel(host: '192.168.1.2', port: 53317, https: true, outbound: outbound)],
+    channels: [HttpChannel(host: '192.168.1.2', port: 53420, https: true, outbound: outbound)],
   );
 }

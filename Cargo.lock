@@ -2176,79 +2176,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "11d3d7f243d5c5a8b9bb5d6dd2b1602c0cb0b9db1621bafc7ed66e35ff9fe092"
 
 [[package]]
-name = "localsend"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "base64 0.23.0",
- "bytes",
- "ed25519-dalek",
- "flate2",
- "form_urlencoded",
- "futures-util",
- "http-body-util",
- "hyper",
- "hyper-util",
- "if-addrs",
- "libc",
- "lru",
- "pem 4.0.0",
- "percent-encoding",
- "rand 0.10.2",
- "rcgen 0.14.8",
- "reqwest",
- "rsa",
- "rustls",
- "serde",
- "serde_json",
- "sha2 0.11.0",
- "socket2 0.6.5",
- "thiserror 2.0.19",
- "time",
- "tokio",
- "tokio-rustls",
- "tokio-stream",
- "tokio-tungstenite 0.30.0",
- "tokio-util",
- "tracing",
- "tracing-subscriber",
- "tungstenite 0.30.0",
- "unicode-normalization",
- "uuid",
- "webrtc",
- "x509-parser 0.18.1",
-]
-
-[[package]]
-name = "localsend-cli"
-version = "1.19.2"
-dependencies = [
- "anyhow",
- "bytes",
- "clap",
- "crossterm",
- "dirs",
- "futures-util",
- "gethostname",
- "localsend",
- "mime_guess",
- "pem 4.0.0",
- "qrcode",
- "ratatui",
- "ratatui-explorer",
- "rcgen 0.14.8",
- "serde",
- "serde_json",
- "tokio",
- "tokio-util",
- "toml",
- "unicode-width",
- "uuid",
- "walkdir",
- "winresource",
-]
-
-[[package]]
 name = "lock_api"
 version = "0.4.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3318,7 +3245,7 @@ dependencies = [
  "anyhow",
  "bytes",
  "flutter_rust_bridge",
- "localsend",
+ "sendit-core",
  "tokio",
  "tokio-util",
  "tracing",
@@ -3529,6 +3456,79 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
 
 [[package]]
+name = "sendit-cli"
+version = "1.19.2"
+dependencies = [
+ "anyhow",
+ "bytes",
+ "clap",
+ "crossterm",
+ "dirs",
+ "futures-util",
+ "gethostname",
+ "mime_guess",
+ "pem 4.0.0",
+ "qrcode",
+ "ratatui",
+ "ratatui-explorer",
+ "rcgen 0.14.8",
+ "sendit-core",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-util",
+ "toml",
+ "unicode-width",
+ "uuid",
+ "walkdir",
+ "winresource",
+]
+
+[[package]]
+name = "sendit-core"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "base64 0.23.0",
+ "bytes",
+ "ed25519-dalek",
+ "flate2",
+ "form_urlencoded",
+ "futures-util",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "if-addrs",
+ "libc",
+ "lru",
+ "pem 4.0.0",
+ "percent-encoding",
+ "rand 0.10.2",
+ "rcgen 0.14.8",
+ "reqwest",
+ "rsa",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha2 0.11.0",
+ "socket2 0.6.5",
+ "thiserror 2.0.19",
+ "time",
+ "tokio",
+ "tokio-rustls",
+ "tokio-stream",
+ "tokio-tungstenite 0.30.0",
+ "tokio-util",
+ "tracing",
+ "tracing-subscriber",
+ "tungstenite 0.30.0",
+ "unicode-normalization",
+ "uuid",
+ "webrtc",
+ "x509-parser 0.18.1",
+]
+
+[[package]]
 name = "serde"
 version = "1.0.229"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3611,7 +3611,7 @@ dependencies = [
  "axum",
  "base64 0.22.1",
  "futures-util",
- "localsend",
+ "sendit-core",
  "serde",
  "serde_json",
  "tokio",

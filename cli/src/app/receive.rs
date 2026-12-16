@@ -6,11 +6,11 @@ use super::sending::MAX_MESSAGE_BYTES;
 use crate::sanitize;
 use crate::ui::Category;
 use crate::util::{self, SpeedMeter};
-use localsend::http::client::v2::LsHttpClientV2;
-use localsend::http::server::common::save::FileUploadTarget;
-use localsend::http::server::v2::{PrepareUploadDecisionV2, ServerEventV2, SessionEndReasonV2};
-use localsend::model::discovery::ProtocolType;
-use localsend::model::transfer::FileDto;
+use sendit_core::http::client::v2::LsHttpClientV2;
+use sendit_core::http::server::common::save::FileUploadTarget;
+use sendit_core::http::server::v2::{PrepareUploadDecisionV2, ServerEventV2, SessionEndReasonV2};
+use sendit_core::model::discovery::ProtocolType;
+use sendit_core::model::transfer::FileDto;
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -556,8 +556,8 @@ impl App {
 #[cfg(test)]
 mod tests {
     use super::{MAX_MESSAGE_BYTES, message_of, receive_into};
-    use localsend::http::server::common::save::FileUploadTarget;
-    use localsend::model::transfer::FileDto;
+    use sendit_core::http::server::common::save::FileUploadTarget;
+    use sendit_core::model::transfer::FileDto;
     use std::collections::HashMap;
     use std::path::PathBuf;
     use std::sync::Arc;
@@ -608,7 +608,7 @@ mod tests {
     }
 
     fn temp_file() -> PathBuf {
-        let path = std::env::temp_dir().join(format!("localsend-{}", uuid::Uuid::new_v4()));
+        let path = std::env::temp_dir().join(format!("sendit-{}", uuid::Uuid::new_v4()));
         std::fs::write(&path, "first bytes").unwrap();
         path
     }

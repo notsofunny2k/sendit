@@ -16,16 +16,16 @@ use crate::ui::{Category, Ui};
 use crate::{Args, Command};
 use crossterm::event::{Event, KeyEvent, KeyEventKind};
 use keys::{Intent, KeyDecoder};
-use localsend::discovery::{
+use sendit_core::discovery::{
     DEFAULT_DISCOVERY_TIMEOUT, DeviceChannel, DeviceIdentity, DiscoveryConfig, DiscoveryEvent,
     DiscoveryHandle, HttpChannel,
 };
-use localsend::http::server::v2::ServerEventV2;
-use localsend::http::server::web::{WebConfig, WebDownloadEvent};
-use localsend::http::server::{ServerConfigV2, ServerHandle, start_with_port};
-use localsend::model::discovery::ProtocolType;
-use localsend::multicast::{DEFAULT_MULTICAST_GROUP, DEFAULT_MULTICAST_GROUP_V6, DEFAULT_PORT};
-use localsend::util::interface::{InterfaceFilter, local_interface_addresses};
+use sendit_core::http::server::v2::ServerEventV2;
+use sendit_core::http::server::web::{WebConfig, WebDownloadEvent};
+use sendit_core::http::server::{ServerConfigV2, ServerHandle, start_with_port};
+use sendit_core::model::discovery::ProtocolType;
+use sendit_core::multicast::{DEFAULT_MULTICAST_GROUP, DEFAULT_MULTICAST_GROUP_V6, DEFAULT_PORT};
+use sendit_core::util::interface::{InterfaceFilter, local_interface_addresses};
 use receive::{Answer, PendingReceive, ReceiveSession};
 use sending::{Payload, SendState};
 use std::path::PathBuf;
@@ -158,7 +158,7 @@ async fn start_network(identity: &Arc<storage::Identity>) -> anyhow::Result<Netw
     let (discovery_tx, discovery_rx) = mpsc::channel::<DiscoveryEvent>(16);
     let (discovery_stop_tx, discovery_stop_rx) = oneshot::channel::<()>();
     let discovery = Arc::new(
-        localsend::discovery::start(
+        sendit_core::discovery::start(
             DiscoveryConfig {
                 group: DEFAULT_MULTICAST_GROUP,
                 group_v6: Some(DEFAULT_MULTICAST_GROUP_V6),

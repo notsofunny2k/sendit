@@ -27,7 +27,7 @@ CrossFile _file(String name, String contents, {FileType type = FileType.text}) {
 void main() {
   const state = ServerState(
     alias: 'Test device',
-    port: 53317,
+    port: 53420,
     https: true,
     session: null,
     web: WebShareDownload(

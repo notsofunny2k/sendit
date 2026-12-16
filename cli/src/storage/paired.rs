@@ -1,6 +1,6 @@
 use anyhow::Context;
-use localsend::discovery::{HttpChannel, StatefulDevice};
-use localsend::model::discovery::ProtocolType;
+use sendit_core::discovery::{HttpChannel, StatefulDevice};
+use sendit_core::model::discovery::ProtocolType;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::io::ErrorKind;
@@ -99,7 +99,7 @@ impl PairedDevices {
                     }
                     version => anyhow::bail!(
                         "{} has version {version}, but this build supports only version {PAIRED_DEVICES_VERSION}. \
-                         Was it written by a newer LocalSend CLI?",
+                         Was it written by a newer Sendit?",
                         path.display()
                     ),
                 }
@@ -195,7 +195,7 @@ mod tests {
     /// id parallel `cargo test` processes).
     fn temp_dir(name: &str) -> PathBuf {
         let dir = std::env::temp_dir().join(format!(
-            "localsend-cli-paired-{name}-{}",
+            "sendit-paired-{name}-{}",
             std::process::id()
         ));
         let _ = std::fs::remove_dir_all(&dir);
@@ -206,7 +206,7 @@ mod tests {
     fn channel(host: &str) -> PairedChannel {
         PairedChannel {
             host: host.to_string(),
-            port: 53317,
+            port: 53420,
             protocol: ProtocolType::Https,
         }
     }

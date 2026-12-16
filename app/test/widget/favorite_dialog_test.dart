@@ -90,7 +90,7 @@ const _thisDevice = Device(
   signalingId: null,
   ip: '192.168.1.100',
   version: '2.0',
-  port: 53317,
+  port: 53420,
   alias: 'This device',
   https: false,
   fingerprint: 'TEST',
@@ -100,7 +100,7 @@ const _thisDevice = Device(
   channels: [],
 );
 
-const _favorite = FavoriteDevice(id: 'id', fingerprint: 'FAVORITE', ip: '192.168.1.2', port: 53317, alias: 'Favorite');
+const _favorite = FavoriteDevice(id: 'id', fingerprint: 'FAVORITE', ip: '192.168.1.2', port: 53420, alias: 'Favorite');
 
 /// Opens the dialog with [_favorite], taps it and returns what the dialog popped with.
 Future<Device?> _pickFavorite(WidgetTester tester, _Http http) async {
@@ -193,7 +193,7 @@ void main() {
         id: '$index',
         fingerprint: '$index',
         ip: '192.168.1.${index + 1}',
-        port: 53317,
+        port: 53420,
         alias: 'Device $index',
       ),
     );

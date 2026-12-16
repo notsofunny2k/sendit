@@ -1,6 +1,6 @@
-use localsend::discovery::{HttpChannel, StatefulDevice};
-use localsend::model::discovery::ProtocolType;
-use localsend::multicast::DEFAULT_PORT;
+use sendit_core::discovery::{HttpChannel, StatefulDevice};
+use sendit_core::model::discovery::ProtocolType;
+use sendit_core::multicast::DEFAULT_PORT;
 use std::net::IpAddr;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -73,10 +73,10 @@ impl std::fmt::Display for TargetSelector {
 #[cfg(test)]
 mod tests {
     use super::TargetSelector;
-    use localsend::discovery::{
+    use sendit_core::discovery::{
         ChannelState, DeviceChannel, DiscoveredDevice, HttpChannel, Outbound, StatefulDevice,
     };
-    use localsend::model::discovery::ProtocolType;
+    use sendit_core::model::discovery::ProtocolType;
     use std::collections::HashMap;
     use std::net::{IpAddr, Ipv4Addr};
     use std::time::SystemTime;
@@ -84,7 +84,7 @@ mod tests {
     fn device(alias: &str, fingerprint: &str, host: &str) -> StatefulDevice {
         let channel = DeviceChannel::Http(HttpChannel {
             host: host.to_string(),
-            port: 53317,
+            port: 53420,
             protocol: ProtocolType::Https,
         });
         StatefulDevice {
@@ -135,7 +135,7 @@ mod tests {
             selector.direct_channel(),
             Some(HttpChannel {
                 host: "192.168.27.26".to_string(),
-                port: 53317,
+                port: 53420,
                 protocol: ProtocolType::Https,
             })
         );

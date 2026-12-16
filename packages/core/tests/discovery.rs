@@ -8,17 +8,17 @@
 //! machine, so these tests skip themselves instead of failing when the
 //! environment does not cooperate.
 
-use localsend::crypto::cert::generate_self_signed;
-use localsend::discovery::{
+use sendit_core::crypto::cert::generate_self_signed;
+use sendit_core::discovery::{
     self, DeviceChannel, DeviceIdentity, DeviceLogEvent, DiscoveredDevice, DiscoveryConfig,
     DiscoveryEvent, DiscoveryHandle, HttpChannel, Outbound,
 };
-use localsend::http::server::web::WebConfig;
-use localsend::http::server::{start_with_port, ServerConfigV2, TlsConfig};
-use localsend::http::state::ClientInfo;
-use localsend::model::discovery::{DeviceType, ProtocolType, PROTOCOL_VERSION_V2};
-use localsend::multicast::MulticastDevice;
-use localsend::util::interface::InterfaceFilter;
+use sendit_core::http::server::web::WebConfig;
+use sendit_core::http::server::{start_with_port, ServerConfigV2, TlsConfig};
+use sendit_core::http::state::ClientInfo;
+use sendit_core::model::discovery::{DeviceType, ProtocolType, PROTOCOL_VERSION_V2};
+use sendit_core::multicast::MulticastDevice;
+use sendit_core::util::interface::InterfaceFilter;
 use std::net::{Ipv4Addr, Ipv6Addr};
 use std::sync::atomic::{AtomicU16, Ordering};
 use std::time::Duration;
@@ -161,7 +161,7 @@ async fn start_instance_with_cert(
     alias: &str,
     multicast_port: u16,
     server_port: u16,
-    cert: localsend::crypto::cert::SelfSignedCert,
+    cert: sendit_core::crypto::cert::SelfSignedCert,
 ) -> Option<TestInstance> {
     let (event_tx, events) = mpsc::channel(32);
     let (stop_tx, stop_rx) = oneshot::channel();

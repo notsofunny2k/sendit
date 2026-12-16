@@ -598,7 +598,7 @@ mod tests {
             device_model: None,
             device_type: Some(DeviceType::Desktop),
             fingerprint: fingerprint.to_string(),
-            channel: channel(host, 53317),
+            channel: channel(host, 53420),
             download: false,
         }
     }
@@ -692,13 +692,13 @@ mod tests {
             events,
             [
                 DeviceLogEvent::Outbound {
-                    channel: channel("192.168.0.10", 53317)
+                    channel: channel("192.168.0.10", 53420)
                 },
                 DeviceLogEvent::Inbound {
-                    channel: channel("fe80::1%3", 53317)
+                    channel: channel("fe80::1%3", 53420)
                 },
                 DeviceLogEvent::OutboundFailed {
-                    channel: channel("10.0.0.10", 53317),
+                    channel: channel("10.0.0.10", 53420),
                     error: "connection refused".to_string(),
                 },
             ]
@@ -858,7 +858,7 @@ mod tests {
         channels.sort();
         assert_eq!(
             channels,
-            [("192.168.0.10", 54000), ("fe80::1%3", 53317)],
+            [("192.168.0.10", 54000), ("fe80::1%3", 53420)],
             "a known address must be replaced, not duplicated"
         );
         assert!(
@@ -903,7 +903,7 @@ mod tests {
         let known = store.by_fingerprint("a").unwrap();
         assert_eq!(
             known.channels.keys().collect::<Vec<_>>(),
-            [&channel("192.168.0.10", 53317)],
+            [&channel("192.168.0.10", 53420)],
             "a failure must not replace or add a channel for a known address"
         );
         assert!(matches!(
@@ -994,7 +994,7 @@ mod tests {
 
         let event = store.report_outbound(
             "a",
-            channel("192.168.0.10", 53317),
+            channel("192.168.0.10", 53420),
             Err("timed out".to_string()),
             now,
         );
@@ -1013,7 +1013,7 @@ mod tests {
             Outbound::Failed(now)
         );
 
-        let event = store.report_outbound("a", channel("192.168.0.10", 53317), Ok(()), now);
+        let event = store.report_outbound("a", channel("192.168.0.10", 53420), Ok(()), now);
         assert!(matches!(event, Some(Some(DiscoveryEvent::Updated { .. }))));
         let known = store.by_fingerprint("a").unwrap();
         assert_eq!(
@@ -1023,7 +1023,7 @@ mod tests {
 
         assert!(
             store
-                .report_outbound("unknown", channel("192.168.0.10", 53317), Ok(()), now)
+                .report_outbound("unknown", channel("192.168.0.10", 53420), Ok(()), now)
                 .is_none(),
             "an outcome for an unknown device must be ignored"
         );
@@ -1120,7 +1120,7 @@ mod tests {
             ("localhost", 0),
         ] {
             assert_eq!(
-                channel(host, 53317).address_preference(),
+                channel(host, 53420).address_preference(),
                 expected,
                 "{host}"
             );
@@ -1199,7 +1199,7 @@ mod tests {
         DiscoveredDevice {
             channel: DeviceChannel::Http(HttpChannel {
                 host: host.to_string(),
-                port: 53317,
+                port: 53420,
                 protocol: ProtocolType::Http,
             }),
             ..device(fingerprint, host)

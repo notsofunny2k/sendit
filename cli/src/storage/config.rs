@@ -17,21 +17,21 @@ pub struct Config {
 }
 
 const CONFIG_TEMPLATE: &str = "\
-# LocalSend CLI configuration. Command-line flags and environment variables
-# (LOCALSEND_ALIAS, LOCALSEND_PORT, LOCALSEND_DESTINATION) take precedence.
+# Sendit configuration. Command-line flags and environment variables
+# (SENDIT_ALIAS, SENDIT_PORT, SENDIT_DESTINATION) take precedence.
 
 # Device name shown to other devices (default: the hostname).
 #alias = \"My Device\"
 
 # Port of the HTTP server.
-#port = 53317
+#port = 53420
 
 # Directory where received files are saved (default: the system Downloads folder).
 #destination = \"~/Downloads\"
 ";
 
 /// Default port of the HTTP server.
-const DEFAULT_PORT: u16 = 53317;
+const DEFAULT_PORT: u16 = 53420;
 
 /// The settings actually used by the app.
 pub struct ResolvedConfig {

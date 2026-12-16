@@ -415,7 +415,7 @@ mod tests {
                 device_model: None,
                 device_type: None,
                 token: "FINGERPRINT".to_string(),
-                port: 53317,
+                port: 53420,
                 protocol: ProtocolType::Http,
                 has_web_interface: false,
             },

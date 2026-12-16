@@ -5,11 +5,11 @@
 //! Usage:
 //!   cargo run --release --example stress_send --features full -- [host] [port] [pin]
 
-use localsend::http::client::LsHttpClientV2;
-use localsend::http::dto_v2::PrepareUploadRequestDtoV2;
-use localsend::http::dto_v2::RegisterDtoV2;
-use localsend::model::discovery::{DeviceType, ProtocolType, PROTOCOL_VERSION_V2};
-use localsend::model::transfer::FileDto;
+use sendit_core::http::client::LsHttpClientV2;
+use sendit_core::http::dto_v2::PrepareUploadRequestDtoV2;
+use sendit_core::http::dto_v2::RegisterDtoV2;
+use sendit_core::model::discovery::{DeviceType, ProtocolType, PROTOCOL_VERSION_V2};
+use sendit_core::model::transfer::FileDto;
 use rand::{Rng, RngExt};
 use std::collections::HashMap;
 use tokio_util::sync::CancellationToken;
@@ -21,7 +21,7 @@ const FILE_SIZE: usize = 1024 * 1024;
 async fn main() -> anyhow::Result<()> {
     let mut args = std::env::args().skip(1);
     let host = args.next().unwrap_or_else(|| "127.0.0.1".to_string());
-    let port: u16 = args.next().map(|arg| arg.parse()).transpose()?.unwrap_or(53317);
+    let port: u16 = args.next().map(|arg| arg.parse()).transpose()?.unwrap_or(53420);
     let pin = args.next();
 
     let mut rng = rand::rng();
@@ -108,7 +108,7 @@ async fn main() -> anyhow::Result<()> {
                 &response.session_id,
                 &id,
                 token,
-                localsend::reqwest::Body::from(bytes),
+                sendit_core::reqwest::Body::from(bytes),
                 CancellationToken::new(),
             )
             .await

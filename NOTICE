@@ -1,0 +1,14 @@
+Sendit
+Copyright 2026 Sendit contributors
+
+This product is a modified fork of LocalSend (https://github.com/localsend/localsend),
+Copyright (C) 2022-2026 Tien Nam Do and the LocalSend contributors,
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Changes from upstream LocalSend:
+- Renamed the CLI to "sendit" and the core crate to "sendit-core".
+- Uses its own protocol variant: default port 53420 and API prefix /api/sendit/,
+  so Sendit devices do not discover or talk to LocalSend devices.
+
+"LocalSend" is a name of the upstream project; Sendit is not affiliated with
+or endorsed by it.
